@@ -1,0 +1,343 @@
+/* --- Global Theme Variables --- */
+:root {
+  --bg-main: #0a0a0f;
+  --text-main: #94a3b8;
+  --text-h: #f8fafc;
+  
+  /* Neon Accents */
+  --accent-cyan: #00f0ff;
+  --accent-magenta: #ff003c;
+  --accent: var(--accent-cyan);
+  
+  /* Glassmorphism & Translucency */
+  --accent-bg: rgba(0, 240, 255, 0.08);
+  --accent-border: rgba(0, 240, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --social-bg: rgba(255, 255, 255, 0.03);
+  
+  /* Glowing Shadows */
+  --shadow-neon: 0 0 20px rgba(0, 240, 255, 0.15);
+  --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Base Body Application (Assumed) */
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  /* Subtle ambient background glow */
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(0, 240, 255, 0.04), transparent 30%),
+    radial-gradient(circle at 85% 30%, rgba(255, 0, 60, 0.04), transparent 30%);
+}
+
+/* --- Interactive Counter Pill --- */
+.counter {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 10px 24px;
+  border-radius: 50px; /* Pill shape */
+  color: var(--accent);
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.05);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-bottom: 32px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+    background: var(--accent-bg);
+    box-shadow: var(--shadow-neon), inset 0 0 10px rgba(0, 240, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+/* --- 3D Holographic Hero --- */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 280px;
+
+  .base,
+  .framework,
+  .vite {
+    inset-inline: 0;
+    margin: 0 auto;
+    /* Add a holographic glow to all hero assets */
+    filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.3));
+  }
+
+  .base {
+    width: 220px; /* Scaled up slightly for presence */
+    position: relative;
+    z-index: 0;
+    opacity: 0.85;
+  }
+
+  .framework,
+  .vite {
+    position: absolute;
+    /* Smooth transition for any JS interactions */
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .framework {
+    z-index: 1;
+    top: 40px;
+    height: 34px;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4);
+    /* Subtle levitation animation */
+    animation: float-up 6s ease-in-out infinite;
+  }
+
+  .vite {
+    z-index: 0;
+    top: 125px;
+    height: 30px;
+    width: auto;
+    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8);
+    /* Counter levitation animation */
+    animation: float-down 7s ease-in-out infinite;
+  }
+}
+
+/* --- Layout Structure --- */
+#center {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  place-content: center;
+  place-items: center;
+  flex-grow: 1;
+  position: relative;
+  z-index: 10;
+
+  @media (max-width: 1024px) {
+    padding: 32px 20px 24px;
+    gap: 24px;
+  }
+}
+
+/* --- Glassmorphic Feature Cards --- */
+#next-steps {
+  display: flex;
+  width: 100%;
+  max-width: 960px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  overflow: hidden; /* Contains hover effects */
+
+  & > div {
+    flex: 1 1 0;
+    padding: 40px;
+    transition: background 0.4s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    @media (max-width: 1024px) {
+      padding: 30px 20px;
+    }
+  }
+
+  .icon {
+    margin-bottom: 20px;
+    width: 26px;
+    height: 26px;
+    /* Give icons a tech-glow */
+    filter: drop-shadow(0 0 8px var(--accent-cyan)) brightness(1.2);
+  }
+
+  @media (max-width: 1024px) {
+    flex-direction: column;
+    text-align: center;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    gap: 16px;
+
+    & > div {
+      background: var(--glass-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+  }
+}
+
+/* Subtle dividing line with gradient fade */
+#docs {
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, var(--border), transparent);
+  }
+
+  @media (max-width: 1024px) {
+    &::after {
+      display: none; /* Remove side border on mobile */
+    }
+  }
+}
+
+/* --- Modern Interactive Links --- */
+#next-steps ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+
+  .logo {
+    height: 18px;
+    filter: brightness(0) invert(1); /* Forces logos to white in dark mode */
+    transition: filter 0.3s;
+  }
+
+  a {
+    color: var(--text-h);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    background: var(--social-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    padding: 10px 16px;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    &:hover {
+      background: var(--glass-border);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+      transform: translateY(-2px);
+      color: var(--accent-cyan);
+
+      .logo, .button-icon {
+        /* Tint icons cyan on hover */
+        filter: brightness(0) saturate(100%) invert(67%) sepia(45%) saturate(4156%) hue-rotate(152deg) brightness(101%) contrast(106%);
+      }
+    }
+    
+    .button-icon {
+      height: 18px;
+      width: 18px;
+      transition: filter 0.3s;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    margin-top: 24px;
+    justify-content: center;
+
+    li {
+      flex: 1 1 calc(50% - 12px);
+    }
+
+    a {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+  }
+}
+
+/* --- Technical/UI Decor Elements --- */
+#spacer {
+  height: 100px;
+  width: 100%;
+  max-width: 960px;
+  border-top: 1px solid var(--border);
+  position: relative;
+  
+  /* Top glowing gradient highlight */
+  &::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+    opacity: 0.6;
+  }
+
+  @media (max-width: 1024px) {
+    height: 60px;
+  }
+}
+
+.ticks {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  
+  /* Creates a subtle technical "ruler" pattern */
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border) 0,
+    var(--border) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+  background-size: 100% 8px;
+  background-repeat: no-repeat;
+  background-position: top;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -4.5px;
+    border: 5px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  &::before {
+    left: -1px;
+    border-left-color: var(--accent-cyan);
+  }
+  
+  &::after {
+    right: -1px;
+    border-right-color: var(--accent-magenta);
+  }
+}
+
+/* --- Animations --- */
+@keyframes float-up {
+  0%, 100% { transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4) translateY(0); }
+  50% { transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg) scale(1.4) translateY(-12px); }
+}
+
+@keyframes float-down {
+  0%, 100% { transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8) translateY(0); }
+  50% { transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg) scale(0.8) translateY(8px); }
+}
